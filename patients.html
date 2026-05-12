@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Patients - Hospital Dashboard{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Patients</h1>
+        <p>View and manage patient records with instant filtering.</p>
+    </div>
+</header>
+
+<div class="search-row">
+    <input id="patientSearch" class="search-box" type="search" placeholder="Search patients...">
+</div>
+
+<section class="card">
+    <h2>Patient List</h2>
+    <table id="patientsTable" class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in data %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

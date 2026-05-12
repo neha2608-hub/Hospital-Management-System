@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctors - Hospital Dashboard{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Doctors</h1>
+        <p>Browse the doctor roster and find specialty information quickly.</p>
+    </div>
+</header>
+
+<div class="search-row">
+    <input id="doctorSearch" class="search-box" type="search" placeholder="Search doctors...">
+</div>
+
+<section class="card">
+    <h2>Doctor List</h2>
+    <table id="doctorsTable" class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Fees</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in data %}
+            <tr>
+                <td>{{ d.name }}</td>
+                <td>{{ d.specialization }}</td>
+                <td>${{ d.fees }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

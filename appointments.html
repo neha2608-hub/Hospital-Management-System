@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointments - Hospital Dashboard{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Appointments</h1>
+        <p>Monitor all upcoming and completed appointments from one central place.</p>
+    </div>
+</header>
+
+<div class="search-row">
+    <input id="appointmentSearch" class="search-box" type="search" placeholder="Search appointments...">
+</div>
+
+{% if reminders %}
+<section class="card reminder-card">
+    <h2>Upcoming Appointment Reminder</h2>
+    <ul class="reminder-list">
+        {% for appointment in reminders %}
+        <li>
+            Appointment scheduled: <strong>{{ appointment.patient.name }}</strong> with Dr. <strong>{{ appointment.doctor.name }}</strong> on <strong>{{ appointment.date }}</strong>
+            {% if appointment.status %}({{ appointment.status }}){% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>Appointment List</h2>
+    <table id="appointmentsTable" class="data-table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in data %}
+            <tr>
+                <td>{{ appointment.patient.name }}</td>
+                <td>{{ appointment.doctor.name }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

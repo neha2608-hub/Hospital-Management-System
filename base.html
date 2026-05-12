@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Hospital Dashboard{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'hospital/styles.css' %}">
+    <script src="{% static 'hospital/main.js' %}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <div>
+                    <span class="brand-title">Hospital</span>
+                    <span class="brand-subtitle">Management Dashboard</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+            </div>
+            <a class="admin-button" href="/admin/" title="Admin Panel">
+                <span class="admin-icon">⚙️</span>
+                Admin
+            </a>
+        </nav>
+
+        {% block hero %}{% endblock %}
+        {% block content %}{% endblock %}
+
+        <footer class="footer">
+            <p>Designed for fast hospital workflows and clear patient care visibility.</p>
+        </footer>
+    </div>
+</body>
+</html>

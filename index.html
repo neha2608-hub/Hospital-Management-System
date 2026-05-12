@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Hospital Dashboard{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Welcome to your hospital dashboard</span>
+        <h1>Run care operations with speed and clarity.</h1>
+        <p>Quickly access patient records, doctor schedules, appointment details, and analytics from one polished interface.</p>
+        <div class="hero-actions">
+            <a class="primary-button" href="/patients/">View Patients</a>
+            <a class="secondary-button" href="/appointments/">Appointments</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="metric-grid">
+            <article class="metric-card">
+                <span class="metric-label">Patients</span>
+                <strong>{{ patient_count }}</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Doctors</span>
+                <strong>{{ doctor_count }}</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Appointments</span>
+                <strong>{{ appointment_count }}</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Treatments</span>
+                <strong>{{ treatment_count }}</strong>
+            </article>
+        </div>
+        <div class="hero-summary">
+            <h2>Everything you need at a glance</h2>
+            <p>These live counts help you stay on top of hospital activity, patient flow, and team utilization.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="cards">
+    <article class="card">
+        <h2>Patient Management</h2>
+        <p>Store patient details and medical history with easy access and no data loss.</p>
+        <a href="/patients/">Open Patients</a>
+    </article>
+    <article class="card">
+        <h2>Doctor Management</h2>
+        <p>Manage doctor profiles, specialties, and availability for better care coordination.</p>
+        <a href="/doctors/">Open Doctors</a>
+    </article>
+    <article class="card">
+        <h2>Appointment Scheduling</h2>
+        <p>Schedule consultations, keep appointment notes, and ensure timely patient follow-up.</p>
+        <a href="/appointments/">Open Appointments</a>
+    </article>
+    <article class="card">
+        <h2>Disease Analytics</h2>
+        <p>See counts of the same diseases and understand treatment frequency across the hospital.</p>
+        <a href="/analytics/">Open Analytics</a>
+    </article>
+    <article class="card">
+        <h2>Billing & Reports</h2>
+        <p>Track treatment costs, payments, and generate financial summaries for the hospital.</p>
+        <a href="/billing/">Open Billing</a>
+    </article>
+</section>
+{% endblock %}
